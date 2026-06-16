@@ -1,0 +1,18 @@
+[Unit]
+Description=School POS Gunicorn
+After=network.target postgresql.service
+
+[Service]
+Type=notify
+User=DarkZhen
+Group=DarkZhen
+WorkingDirectory=/home/DarkZhen/Documents/BACKUP/Python/School-POS-EXE/school_pos
+Environment="PATH=/home/DarkZhen/Documents/BACKUP/Python/School-POS-EXE/school_pos/venv/bin"
+ExecStart=/home/DarkZhen/Documents/BACKUP/Python/School-POS-EXE/school_pos/venv/bin/gunicorn school_pos.wsgi:application --bind 0.0.0.0:8000 --workers 5
+ExecStartPre=/home/DarkZhen/Documents/BACKUP/Python/School-POS-EXE/school_pos/venv/bin/python manage.py migrate --noinput
+ExecStartPost=/home/DarkZhen/Documents/BACKUP/Python/School-POS-EXE/school_pos/venv/bin/python manage.py collectstatic --noinput
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

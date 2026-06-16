@@ -1,0 +1,51 @@
+# Dependencies
+frontend/node_modules/
+Netlify/node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+school_pos/venv/
+school_pos/.venv/
+school_pos/env/
+school_pos/ENV/
+
+# Build output
+frontend/dist/
+frontend/release/
+Netlify/dist/
+school_pos/dist/
+school_pos/build/
+
+# Django
+*.log
+db.sqlite3
+local_settings.py
+
+# Environment files
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.vscode/
+.idea/
+.ruff_cache/
+
+# Media & static
+school_pos/media/
+school_pos/static/
+school_pos/staticfiles/
