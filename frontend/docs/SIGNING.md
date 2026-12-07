@@ -19,7 +19,7 @@ The publisher name comes from `win.signtoolOptions.publisherName` in
 Already set up on the build machine. One command:
 
 ```powershell
-cd "C:\Users\DarkZhen\Documents\System Project\frontend"
+cd "frontend"
 npm run build:win:signed:selfsigned
 ```
 
@@ -67,7 +67,7 @@ SSL.com, or Azure Trusted Signing), then:
 ```powershell
 $env:CSC_LINK = "C:\certs\your-cert.pfx"     # plain path, or base64 of the pfx
 $env:CSC_KEY_PASSWORD = "your-pfx-password"
-cd "C:\Users\DarkZhen\Documents\System Project\frontend"
+cd "frontend"
 npm run build:win:signed
 ```
 

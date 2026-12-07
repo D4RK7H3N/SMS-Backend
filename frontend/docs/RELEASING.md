@@ -23,7 +23,7 @@ build with the **same** version is never offered. Every release needs a new
 one:
 
 ```powershell
-cd "C:\Users\DarkZhen\Documents\System Project\frontend"
+cd "frontend"
 npm version patch        # 1.1.1 -> 1.1.2 (or minor / major)
 ```
 
