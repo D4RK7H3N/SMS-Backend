@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect } from 'react'
 import PageHeader from '../components/PageHeader'
 import ActionButton from '../components/ActionButton'
@@ -41,7 +42,7 @@ export default function TracksPage() {
       const data = await academicAPI.getTracks()
       setTracks(data.results || data || [])
     } catch (err) {
-      console.error('Error fetching tracks:', err)
+      logError('Error fetching tracks:', err)
     } finally {
       setLoading(false)
     }
@@ -108,7 +109,7 @@ export default function TracksPage() {
       fetchTracks()
       showToast('Track created successfully')
     } catch (err) {
-      console.error('Failed to add track', err)
+      logError('Failed to add track', err)
       const msg = err?.response?.data?.code?.[0] || err?.response?.data?.name?.[0] || 'Failed to add track'
       showToast(msg, 'error')
     } finally {

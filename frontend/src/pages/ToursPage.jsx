@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect, useMemo } from 'react'
 import PageHeader from '../components/PageHeader'
 import ActionButton from '../components/ActionButton'
@@ -72,7 +73,7 @@ export default function ToursPage() {
       const data = await activitiesAPI.getTours()
       setTours(Array.isArray(data) ? data : data.results || [])
     } catch (error) {
-      console.error('Error fetching tours:', error)
+      logError('Error fetching tours:', error)
       showToast('Failed to load tours', 'error')
       setTours([])
     } finally {
@@ -87,7 +88,7 @@ export default function ToursPage() {
       const data = await academicAPI.getSections()
       setSections(data.results || data || [])
     } catch (error) {
-      console.error('Error fetching sections:', error)
+      logError('Error fetching sections:', error)
     }
   }
 
@@ -145,7 +146,7 @@ export default function ToursPage() {
         : (enrollmentsData.results || []).filter(e => e.tour === tour.id)
       setEnrolledStudents(tourEnrollments)
     } catch (error) {
-      console.error('Error fetching tour details:', error)
+      logError('Error fetching tour details:', error)
       showToast('Failed to load tour details', 'error')
     }
   }
@@ -159,7 +160,7 @@ export default function ToursPage() {
         : (enrollmentsData.results || []).filter(e => e.tour === tourId)
       setEnrolledStudents(tourEnrollments)
     } catch (error) {
-      console.error('Error refreshing enrollments:', error)
+      logError('Error refreshing enrollments:', error)
     }
   }
 
@@ -211,7 +212,7 @@ export default function ToursPage() {
           })
           enrolled++
         } catch (err) {
-          console.error(`Failed to enroll student ${student.id}:`, err)
+          logError(`Failed to enroll student ${student.id}:`, err)
         }
       }
 
@@ -221,7 +222,7 @@ export default function ToursPage() {
       setStudentSearch('')
       showToast(`${enrolled} students enrolled from ${selectedSection?.name || 'section'}`, 'success')
     } catch (error) {
-      console.error('Error enrolling section:', error)
+      logError('Error enrolling section:', error)
       showToast('Failed to enroll section', 'error')
     } finally {
       setEnrollingStudent(false)
@@ -234,7 +235,7 @@ export default function ToursPage() {
       await refreshEnrolledStudents()
       showToast('Enrollment removed', 'success')
     } catch (error) {
-      console.error('Error removing enrollment:', error)
+      logError('Error removing enrollment:', error)
       showToast('Failed to remove enrollment', 'error')
     }
   }
@@ -286,7 +287,7 @@ export default function ToursPage() {
       setPaymentTarget(null)
       showToast('Payment recorded successfully!', 'success')
     } catch (error) {
-      console.error('Error recording payment:', error)
+      logError('Error recording payment:', error)
       throw error
     } finally {
       setSubmittingPayment(false)
@@ -450,7 +451,7 @@ export default function ToursPage() {
       }
       fetchTours()
     } catch (err) {
-      console.error('Save tour error:', err)
+      logError('Save tour error:', err)
       setTourError(err?.response?.data?.error || err?.response?.data?.name?.[0] || 'Failed to save tour')
     } finally {
       setSavingTour(false)
@@ -465,7 +466,7 @@ export default function ToursPage() {
       showToast('Tour deleted successfully')
       fetchTours()
     } catch (err) {
-      console.error('Delete tour error:', err)
+      logError('Delete tour error:', err)
       showToast('Failed to delete tour', 'error')
     } finally {
       setDeleting(false)

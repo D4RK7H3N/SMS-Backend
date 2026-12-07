@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect, useMemo } from 'react'
 import PageHeader from '../components/PageHeader'
 import ActionButton from '../components/ActionButton'
@@ -76,7 +77,7 @@ export default function DormPage() {
       setOccupants(Array.isArray(occupantsData) ? occupantsData : occupantsData.results || [])
       setStudents(Array.isArray(studentsData) ? studentsData : studentsData.results || [])
     } catch (error) {
-      console.error('Error fetching dorm data:', error)
+      logError('Error fetching dorm data:', error)
       showToast('Failed to load dormitory data', 'error')
     } finally {
       setLoading(false)
@@ -206,7 +207,7 @@ export default function DormPage() {
       handleCloseBuilding()
       fetchData()
     } catch (err) {
-      console.error('Save building error:', err)
+      logError('Save building error:', err)
       setBuildingError(err?.response?.data?.error || err?.response?.data?.name?.[0] || 'Failed to save building')
     } finally {
       setSavingBuilding(false)
@@ -285,7 +286,7 @@ export default function DormPage() {
       handleCloseRoom()
       fetchData()
     } catch (err) {
-      console.error('Save room error:', err)
+      logError('Save room error:', err)
       setRoomError(err?.response?.data?.error || err?.response?.data?.room_number?.[0] || 'Failed to save room')
     } finally {
       setSavingRoom(false)
@@ -334,7 +335,7 @@ export default function DormPage() {
       handleCloseAssignRoom()
       fetchData()
     } catch (err) {
-      console.error('Save assignment error:', err)
+      logError('Save assignment error:', err)
       setAssignError(err?.response?.data?.error || err?.response?.data?.student?.[0] || 'Failed to assign room')
     } finally {
       setSavingAssignment(false)
@@ -364,7 +365,7 @@ export default function DormPage() {
       setDeleteType(null)
       fetchData()
     } catch (err) {
-      console.error('Delete error:', err)
+      logError('Delete error:', err)
       showToast('Failed to delete', 'error')
     } finally {
       setDeleting(false)

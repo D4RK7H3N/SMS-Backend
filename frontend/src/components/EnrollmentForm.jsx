@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect } from 'react'
 import ActionButton from './ActionButton'
 import { studentsAPI, academicAPI } from '../services/api'
@@ -62,7 +63,7 @@ export default function EnrollmentForm({ initial = {}, onSaved, onCancel, title 
       const created = await academicAPI.createSection(payload)
       setSections(prev => [...prev, created])
     } catch (err) {
-      console.error('Auto-create section failed:', err?.response?.data)
+      logError('Auto-create section failed:', err?.response?.data)
     }
   }
 
@@ -90,7 +91,7 @@ export default function EnrollmentForm({ initial = {}, onSaved, onCancel, title 
       const strandCode = generateCode(strandName)
       await academicAPI.createStrand({ track: trackCreated.id, name: strandName, code: strandCode })
     } catch (err) {
-      console.error('Auto-create track/strand failed:', err?.response?.data)
+      logError('Auto-create track/strand failed:', err?.response?.data)
     }
   }
 
@@ -112,7 +113,7 @@ export default function EnrollmentForm({ initial = {}, onSaved, onCancel, title 
       const created = await studentsAPI.create(payload)
       if (onSaved) onSaved(created)
     } catch (err) {
-      console.error('Enrollment save failed', err)
+      logError('Enrollment save failed', err)
       const data = err?.response?.data
       const msg = typeof data === 'string' ? data : data?.error || data?.detail || Object.values(data || {}).flat().join(', ') || 'Save failed'
       setError(msg)

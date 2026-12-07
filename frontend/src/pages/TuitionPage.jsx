@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import { useReactToPrint } from 'react-to-print'
 import PageHeader from '../components/PageHeader'
@@ -232,7 +233,7 @@ export default function TuitionPage() {
       setStudents(allStudents)
       setPayments(allPayments)
     } catch (error) {
-      console.error('Error fetching tuition data:', error)
+      logError('Error fetching tuition data:', error)
       showToast('Failed to load tuition records', 'error')
     } finally {
       setLoading(false)
@@ -444,7 +445,7 @@ export default function TuitionPage() {
       handleCloseModal()
       fetchData()
     } catch (err) {
-      console.error('Save tuition error:', err)
+      logError('Save tuition error:', err)
       setFormError(err?.response?.data?.error || err?.response?.data?.detail || 'Failed to save tuition record')
     } finally {
       setSaving(false)
@@ -460,7 +461,7 @@ export default function TuitionPage() {
       showToast('Tuition record deleted successfully')
       fetchData()
     } catch (err) {
-      console.error('Delete error:', err)
+      logError('Delete error:', err)
       showToast('Failed to delete tuition record', 'error')
     } finally {
       setDeleting(false)
@@ -482,7 +483,7 @@ export default function TuitionPage() {
       showToast('Payment record removed')
       fetchData()
     } catch (err) {
-      console.error('Delete payment error:', err)
+      logError('Delete payment error:', err)
       showToast(err?.response?.data?.error || 'Failed to remove payment', 'error')
     } finally {
       setDeletingPaymentRow(false)
@@ -496,7 +497,7 @@ export default function TuitionPage() {
       studentPayments.sort((a, b) => new Date(a.payment_date || a.created_at || 0) - new Date(b.payment_date || b.created_at || 0))
       setSoaPayments(studentPayments)
     } catch (err) {
-      console.error('Error fetching student payments:', err)
+      logError('Error fetching student payments:', err)
       setSoaPayments([])
     }
     // The term breakdown lives on the student's account, so it comes from
@@ -612,7 +613,7 @@ export default function TuitionPage() {
       showToast(`Payment of ₱${amount.toLocaleString()} recorded successfully`)
       fetchData()
     } catch (err) {
-      console.error('Settle balance error:', err)
+      logError('Settle balance error:', err)
       showToast(err?.response?.data?.error || err?.response?.data?.detail || 'Failed to settle balance', 'error')
     } finally {
       setSaving(false)
@@ -643,7 +644,7 @@ export default function TuitionPage() {
       showToast(`${soaRecord.studentName} promoted to ${targetLabel}`)
       fetchData()
     } catch (err) {
-      console.error('Promotion error:', err)
+      logError('Promotion error:', err)
       showToast(err.response?.data?.detail || 'Failed to promote student', 'error')
     } finally {
       setPromoting(false)

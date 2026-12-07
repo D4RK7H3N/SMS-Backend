@@ -270,7 +270,9 @@ class TourPaymentViewSet(CampusScopedMixin, SuperUserDeleteMixin, viewsets.Model
             return Response(
                 {"error": "Enrollment not found"}, status=status.HTTP_404_NOT_FOUND
             )
-        except:
+        except (InvalidOperation, TypeError, ValueError) as exc:
+            logger.warning("[tour] invalid amount %r from user=%s: %s",
+                           amount, request.user, exc)
             return Response(
                 {"error": "Invalid amount"}, status=status.HTTP_400_BAD_REQUEST
             )

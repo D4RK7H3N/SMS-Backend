@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect, useMemo } from 'react'
 import PageHeader from '../components/PageHeader'
 import ActionButton from '../components/ActionButton'
@@ -125,7 +126,7 @@ export default function RevenuePage() {
 
       setTransactions(sortedTransactions)
     } catch (error) {
-      console.error('Error fetching revenue data:', error)
+      logError('Error fetching revenue data:', error)
       showToast('Failed to load revenue data', 'error')
     } finally {
       setLoading(false)

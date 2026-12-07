@@ -211,7 +211,9 @@ class AssessmentPaymentViewSet(CampusScopedMixin, SuperUserDeleteMixin, viewsets
             return Response(
                 {"error": "Assessment not found"}, status=status.HTTP_404_NOT_FOUND
             )
-        except:
+        except (InvalidOperation, TypeError, ValueError) as exc:
+            logger.warning("[assessment] invalid amount %r from user=%s: %s",
+                           amount, request.user, exc)
             return Response(
                 {"error": "Invalid amount"}, status=status.HTTP_400_BAD_REQUEST
             )

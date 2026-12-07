@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect } from 'react'
 import PageHeader from '../components/PageHeader'
 import ActionButton from '../components/ActionButton'
@@ -65,7 +66,7 @@ export default function AssessmentsPage() {
       setStudents(studentsData.results || studentsData || [])
       setSections(sectionsData.results || sectionsData || [])
     } catch (error) {
-      console.error('Error fetching assessments:', error)
+      logError('Error fetching assessments:', error)
       setAssessments([])
       setAssessmentTypes([])
       setStudents([])
@@ -141,7 +142,7 @@ export default function AssessmentsPage() {
       const sectionsData = await academicAPI.getSections()
       setSections(sectionsData.results || sectionsData || [])
     } catch (error) {
-      console.error('Error fetching assessment details:', error)
+      logError('Error fetching assessment details:', error)
     }
   }
 
@@ -169,7 +170,7 @@ export default function AssessmentsPage() {
       setSelectedSectionForEnrollment('')
       fetchData()
     } catch (error) {
-      console.error('Error enrolling section:', error)
+      logError('Error enrolling section:', error)
       showToast('Failed to enroll section', 'error')
     } finally {
       setEnrolling(false)
@@ -194,7 +195,7 @@ export default function AssessmentsPage() {
       showToast('Payment recorded successfully!', 'success')
       await fetchData()
     } catch (error) {
-      console.error('Error recording payment:', error)
+      logError('Error recording payment:', error)
       throw error
     } finally {
       setSubmittingPayment(false)
@@ -313,7 +314,7 @@ export default function AssessmentsPage() {
       if (!error.isAxiosError && !error.response) {
         // A JavaScript bug (TypeError, etc.) must never read as a network
         // problem - it hid the real cause of this exact form once already.
-        console.error('Assessment type creation - JS error:', error)
+        logError('Assessment type creation - JS error:', error)
         detail = `A code error interrupted the request: ${error.message}`
       } else if (!error.response) {
         const code = error.code || ''
@@ -321,7 +322,7 @@ export default function AssessmentsPage() {
         if (code === 'ECONNABORTED') {
           detail = 'The server did not answer within 15 seconds (timeout).'
         } else {
-          console.error('Assessment type creation - no response:', code, error.message, url)
+          logError('Assessment type creation - no response:', code, error.message, url)
           detail = `Cannot reach the server (${code || 'network error'}). Check your connection and try again. If the rest of the app works, log out and back in - the server may be rejecting your saved session.`
         }
       } else if (error.response.status === 401) {
@@ -381,7 +382,7 @@ export default function AssessmentsPage() {
           await assessmentAPI.assignAssessment(payload)
           successCount++
         } catch (err) {
-          console.error(`Failed to create assessment for student ${student.id}:`, err)
+          logError(`Failed to create assessment for student ${student.id}:`, err)
         }
       }
 
@@ -389,7 +390,7 @@ export default function AssessmentsPage() {
       showToast(`${successCount} assessments created for ${selectedSection?.name || 'section'}`, 'success')
       fetchData()
     } catch (error) {
-      console.error('Failed to create assessments:', error)
+      logError('Failed to create assessments:', error)
       const errorMsg = error.response?.data?.error || error.response?.data?.detail || 'Failed to create assessments'
       setErrors({ submit: errorMsg })
     } finally {
@@ -418,7 +419,7 @@ export default function AssessmentsPage() {
       closeSubmitGrades()
       fetchData()
     } catch (error) {
-      console.error('Failed to submit grades:', error)
+      logError('Failed to submit grades:', error)
       const errorMsg = error.response?.data?.error || error.response?.data?.detail || 'Failed to submit grades'
       setErrors({ submit: errorMsg })
     } finally {
@@ -434,7 +435,7 @@ export default function AssessmentsPage() {
       await assessmentAPI.deleteAssessment(id)
       fetchData()
     } catch (error) {
-      console.error('Failed to delete assessment:', error)
+      logError('Failed to delete assessment:', error)
     } finally {
       setDeleting(false)
     }

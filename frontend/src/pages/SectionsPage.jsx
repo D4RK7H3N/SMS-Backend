@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import PageHeader from '../components/PageHeader'
 import ActionButton from '../components/ActionButton'
@@ -152,7 +153,7 @@ export default function SectionsPage() {
       setStudents(studentsData.results || studentsData || [])
       setSectionsList(Array.isArray(sectionsData) ? sectionsData : sectionsData.results || [])
     } catch (err) {
-      console.error('Error fetching students:', err)
+      logError('Error fetching students:', err)
     } finally {
       setLoading(false)
     }

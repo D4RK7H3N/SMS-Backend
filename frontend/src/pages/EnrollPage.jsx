@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect } from 'react'
 import PageHeader from '../components/PageHeader'
 import ActionButton from '../components/ActionButton'
@@ -157,7 +158,7 @@ export default function EnrollPage() {
       }
       removePending(entry.id)
     } catch (err) {
-      console.error('Confirm pending error:', err)
+      logError('Confirm pending error:', err)
       const msg = err?.response?.data?.error || err?.response?.data?.detail || err?.response?.data?.lrn?.[0] || 'Failed to confirm enrollment'
       showToast(Array.isArray(msg) ? msg[0] : msg, 'error')
     } finally {
@@ -189,7 +190,7 @@ export default function EnrollPage() {
       setStrands(Array.isArray(strandsData) ? strandsData : strandsData.results || [])
       setCourses(Array.isArray(coursesData) ? coursesData : coursesData.results || [])
     } catch (err) {
-      console.error('Error fetching reference data:', err)
+      logError('Error fetching reference data:', err)
     } finally {
       setLoading(false)
     }

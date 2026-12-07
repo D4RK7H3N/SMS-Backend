@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { useReactToPrint } from 'react-to-print'
 import PageHeader from '../components/PageHeader'
@@ -176,7 +177,7 @@ export default function PendingPaymentsPage() {
       setPayments(pendingRecords)
       setStudents(studentsMap)
     } catch (error) {
-      console.error('Error fetching data:', error)
+      logError('Error fetching data:', error)
       showToast('Failed to load pending payments', 'error')
     } finally {
       setLoading(false)

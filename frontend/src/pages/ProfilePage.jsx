@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect } from 'react'
 import PageHeader from '../components/PageHeader'
 import ActionButton from '../components/ActionButton'
@@ -33,7 +34,7 @@ export default function ProfilePage() {
           email: data.email || '',
         })
       } catch (error) {
-        console.error('Error fetching profile:', error)
+        logError('Error fetching profile:', error)
         setStatus({ type: 'error', message: 'Failed to load profile.' })
       } finally {
         setLoading(false)

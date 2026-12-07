@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect } from 'react'
 import PageHeader from '../components/PageHeader'
 import ActionButton from '../components/ActionButton'
@@ -47,7 +48,7 @@ export default function CoursesPage() {
       const data = await academicAPI.getCourses()
       setCourses(data || [])
     } catch (err) {
-      console.error('Error fetching courses:', err)
+      logError('Error fetching courses:', err)
     } finally {
       setLoading(false)
     }
@@ -77,7 +78,7 @@ export default function CoursesPage() {
       fetchCourses()
       showToast('Course created successfully')
     } catch (err) {
-      console.error('Failed to add course', err)
+      logError('Failed to add course', err)
       showToast('Failed to add course', 'error')
     } finally {
       setSaving(false)

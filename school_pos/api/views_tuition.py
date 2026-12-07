@@ -179,7 +179,9 @@ class TuitionPaymentViewSet(CampusScopedMixin, SuperUserDeleteMixin, viewsets.Mo
                 try:
                     total = Decimal(str(total_tuition))
                     paid = Decimal(str(amount_paid or 0))
-                except:
+                except (InvalidOperation, TypeError, ValueError) as exc:
+                    logger.warning("[tuition] invalid setup figures total=%r paid=%r user=%s: %s",
+                                   total_tuition, amount_paid, request.user, exc)
                     return Response(
                         {"error": "Invalid total_tuition or amount_paid"},
                         status=status.HTTP_400_BAD_REQUEST,
@@ -226,8 +228,9 @@ class TuitionPaymentViewSet(CampusScopedMixin, SuperUserDeleteMixin, viewsets.Mo
                     if payment_date:
                         try:
                             parsed_payment_date = datetime.strptime(payment_date, "%Y-%m-%d").date()
-                        except:
-                            pass
+                        except ValueError as exc:
+                            logger.debug("[tuition] unparseable payment date %r: %s",
+                                         payment_date, exc)
                     # The RCT reference is minted as max+1; two cashiers
                     # settling at the same moment can read the same max and
                     # the unique constraint rejects the second insert. Retry
@@ -288,7 +291,9 @@ class TuitionPaymentViewSet(CampusScopedMixin, SuperUserDeleteMixin, viewsets.Mo
 
             try:
                 amount = Decimal(str(amount))
-            except:
+            except (InvalidOperation, TypeError, ValueError) as exc:
+                logger.warning("[tuition] invalid amount %r from user=%s: %s",
+                               amount, request.user, exc)
                 return Response(
                     {"error": "Invalid amount"}, status=status.HTTP_400_BAD_REQUEST
                 )
@@ -320,8 +325,9 @@ class TuitionPaymentViewSet(CampusScopedMixin, SuperUserDeleteMixin, viewsets.Mo
             if payment_date:
                 try:
                     parsed_payment_date = datetime.strptime(payment_date, "%Y-%m-%d").date()
-                except:
-                    pass
+                except ValueError as exc:
+                    logger.debug("[tuition] unparseable payment date %r: %s",
+                                 payment_date, exc)
 
             payment_kwargs = dict(
                 student=student,

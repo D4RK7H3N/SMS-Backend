@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect } from 'react'
 import PageHeader from '../components/PageHeader'
 import ActionButton from '../components/ActionButton'
@@ -41,7 +42,7 @@ export default function GraduationPage() {
       setGraduationEvents(eventsData.results || eventsData || [])
       setGraduates(enrollmentsData.results || enrollmentsData || [])
     } catch (error) {
-      console.error('Error fetching graduation data:', error)
+      logError('Error fetching graduation data:', error)
       setGraduates([])
       setGraduationEvents([])
     } finally {
@@ -131,7 +132,7 @@ export default function GraduationPage() {
       handleCloseEvent()
       fetchData()
     } catch (err) {
-      console.error('Save event error:', err)
+      logError('Save event error:', err)
       setEventError(err?.response?.data?.error || err?.response?.data?.name?.[0] || 'Failed to save graduation event')
     } finally {
       setSavingEvent(false)
@@ -147,7 +148,7 @@ export default function GraduationPage() {
       showToast('Graduation event deleted successfully')
       fetchData()
     } catch (err) {
-      console.error('Delete error:', err)
+      logError('Delete error:', err)
       showToast('Failed to delete graduation event', 'error')
     } finally {
       setDeleting(false)

@@ -250,7 +250,9 @@ class GraduationPaymentViewSet(CampusScopedMixin, SuperUserDeleteMixin, viewsets
 
         try:
             amount = Decimal(str(amount))
-        except:
+        except (InvalidOperation, TypeError, ValueError) as exc:
+            logger.warning("[graduation] invalid amount %r from user=%s: %s",
+                           amount, request.user, exc)
             return Response(
                 {"error": "Invalid amount"}, status=status.HTTP_400_BAD_REQUEST
             )

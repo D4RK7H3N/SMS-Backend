@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect, useMemo } from 'react'
 import PageHeader from '../components/PageHeader'
 import ActionButton from '../components/ActionButton'
@@ -121,7 +122,7 @@ export default function StudentsPage() {
       setCourses(Array.isArray(coursesData) ? coursesData : coursesData.results || [])
       setStrands(Array.isArray(strandsData) ? strandsData : strandsData.results || [])
     } catch (err) {
-      console.error('Error fetching data:', err)
+      logError('Error fetching data:', err)
       setError('Failed to load students. Please try again.')
     } finally {
       setLoading(false)
@@ -200,7 +201,7 @@ export default function StudentsPage() {
       const created = await academicAPI.createSection(payload)
       setSections(prev => [...prev, created])
     } catch (err) {
-      console.error('Auto-create section failed:', err?.response?.data)
+      logError('Auto-create section failed:', err?.response?.data)
     }
   }
 
@@ -233,7 +234,7 @@ export default function StudentsPage() {
       const strandCode = generateCode(strandName)
       await academicAPI.createStrand({ track: trackCreated.id, name: strandName, code: strandCode })
     } catch (err) {
-      console.error('Auto-create track/strand failed:', err?.response?.data)
+      logError('Auto-create track/strand failed:', err?.response?.data)
     }
   }
 
@@ -315,7 +316,7 @@ export default function StudentsPage() {
       setShowAddEdit(false)
       fetchData()
     } catch (err) {
-      console.error('Save error:', err)
+      logError('Save error:', err)
       const msg = err?.response?.data?.lrn?.[0] || err?.response?.data?.error || 'Failed to save student'
       setAddEditError(Array.isArray(msg) ? msg[0] : msg)
     } finally {
@@ -336,7 +337,7 @@ export default function StudentsPage() {
       else if (paid > 0) status = 'partial'
       setStudentTuition({ total: tuitionTotal, paid, balance, status })
     } catch (e) {
-      console.error('Error loading tuition:', e)
+      logError('Error loading tuition:', e)
     } finally {
       setViewLoading(false)
     }
@@ -410,7 +411,7 @@ export default function StudentsPage() {
       const updated = students.find(s => s.id === viewStudent.id) || viewStudent
       handleViewStudent({ ...updated, tuition_fee: totalTuit, total_paid: amountPaid })
     } catch (err) {
-      console.error('Tuition save error:', err)
+      logError('Tuition save error:', err)
       showToast(err?.response?.data?.error || 'Failed to update tuition', 'error')
     } finally {
       setSavingTuition(false)
@@ -426,7 +427,7 @@ export default function StudentsPage() {
       showToast(`${student.first_name} ${student.last_name} removed successfully`)
       fetchData()
     } catch (err) {
-      console.error('Delete error:', err)
+      logError('Delete error:', err)
       showToast('Failed to delete student. Please try again.', 'error')
     } finally {
       setDeleting(false)
@@ -449,7 +450,7 @@ export default function StudentsPage() {
       showToast(`${student.first_name} ${student.last_name} marked as dropout`)
       fetchData()
     } catch (err) {
-      console.error('Dropout error:', err)
+      logError('Dropout error:', err)
       showToast('Failed to mark student as dropout', 'error')
     } finally {
       setDroppingOut(false)

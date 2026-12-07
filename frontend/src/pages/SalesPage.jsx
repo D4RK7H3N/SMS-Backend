@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect } from 'react'
 import PageHeader from '../components/PageHeader'
 import ActionButton from '../components/ActionButton'
@@ -29,7 +30,7 @@ export default function SalesPage() {
       const data = await financeAPI.getSales()
       setSales(data.results || data || [])
     } catch (err) {
-      console.error('Error fetching sales:', err)
+      logError('Error fetching sales:', err)
     } finally {
       setLoading(false)
     }

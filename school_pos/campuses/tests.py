@@ -603,3 +603,27 @@ class StaffAdminCspTests(TestCase):
             "https://fonts.googleapis.com",
             response.headers["Content-Security-Policy"],
         )
+
+
+class StructuredErrorTests(TestCase):
+    def test_invalid_tuition_figures_return_400_and_log_structured_warning(self):
+        from django.contrib.auth import get_user_model
+        from django.test import Client, override_settings
+        from django.conf import settings
+        from students.models import Student
+
+        user = get_user_model().objects.create_superuser(
+            username="err-super", email="err@example.test", password="pw"
+        )
+        student = Student.objects.create(
+            lrn="900000000001", first_name="Log", last_name="Test",
+            level_type="SHS", shs_grade="11",
+        )
+        client = Client(); client.force_login(user)
+        with override_settings(ALLOWED_HOSTS=list(settings.ALLOWED_HOSTS) + ["testserver"]):
+            with self.assertLogs("api.views_base", level="WARNING") as captured:
+                response = client.post("/api/tuition-payments/", {
+                    "student_id": student.pk, "total_tuition": "not-a-number",
+                }, content_type="application/json")
+        self.assertEqual(response.status_code, 400)
+        self.assertTrue(any("[tuition]" in line for line in captured.output))

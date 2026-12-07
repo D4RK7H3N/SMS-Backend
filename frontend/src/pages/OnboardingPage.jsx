@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
@@ -22,7 +23,7 @@ export default function OnboardingPage() {
         navigate('/')
       }
     } catch (err) {
-      console.error('Failed to save avatar:', err)
+      logError('Failed to save avatar:', err)
     } finally {
       setSaving(false)
     }

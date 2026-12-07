@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect, useMemo } from 'react'
 import PageHeader from '../components/PageHeader'
 import ActionButton from '../components/ActionButton'
@@ -118,7 +119,7 @@ export default function DropoutsPage() {
       setDropouts(droppedStudents)
       setStudents(allStudents)
     } catch (error) {
-      console.error('Error fetching dropouts:', error)
+      logError('Error fetching dropouts:', error)
       showToast('Failed to load dropout records', 'error')
     } finally {
       setLoading(false)
@@ -275,7 +276,7 @@ export default function DropoutsPage() {
         handleCloseModal()
         fetchData()
       } catch (err) {
-        console.error('Save dropout error:', err)
+        logError('Save dropout error:', err)
         const detail = err?.response?.data
         setFormError(
           detail?.error
@@ -297,7 +298,7 @@ export default function DropoutsPage() {
       showToast('Dropout record deleted successfully')
       fetchData()
     } catch (err) {
-      console.error('Delete error:', err)
+      logError('Delete error:', err)
       showToast('Failed to delete dropout record', 'error')
     } finally {
       setDeleting(false)
@@ -317,7 +318,7 @@ export default function DropoutsPage() {
       showToast('Student successfully reinstated')
       fetchData()
     } catch (err) {
-      console.error('Reinstate error:', err)
+      logError('Reinstate error:', err)
       showToast('Failed to reinstate student', 'error')
     } finally {
       setReinstatement(false)

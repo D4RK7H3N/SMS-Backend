@@ -1,3 +1,4 @@
+import { logError, logInfo } from '../utils/logger'
 import { useState, useEffect } from 'react'
 import PageHeader from '../components/PageHeader'
 import ActionButton from '../components/ActionButton'
@@ -31,7 +32,7 @@ export default function ProductsPage() {
       const data = await financeAPI.getProducts()
       setProducts(data.results || data || [])
     } catch (err) {
-      console.error('Error fetching products:', err)
+      logError('Error fetching products:', err)
     } finally {
       setLoading(false)
     }
@@ -117,7 +118,7 @@ export default function ProductsPage() {
                   setAddForm({ code: '', name: '', price: '', stock_quantity: '', category: '' })
                   fetchProducts()
                 } catch (err) {
-                  console.error('Failed to add product', err)
+                  logError('Failed to add product', err)
                 }
               }}>Save</ActionButton>
             </div>
