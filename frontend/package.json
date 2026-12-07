@@ -20,6 +20,7 @@
     "build:win:signed:selfsigned": "powershell -ExecutionPolicy Bypass -File scripts/build-signed.ps1 -SelfSigned",
     "cert:create": "powershell -ExecutionPolicy Bypass -File scripts/create-signing-cert.ps1",
     "verify:signature": "powershell -ExecutionPolicy Bypass -File scripts/verify-signature.ps1",
+    "audit": "npm audit --audit-level=high",
     "build:win:x64": "npm run build && electron-builder --win --x64",
     "build:win:x86": "npm run build && electron-builder --win --ia32",
     "dist": "npm run build && electron-builder --win",

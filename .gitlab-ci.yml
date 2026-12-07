@@ -1,0 +1,37 @@
+stages: [test]
+
+backend:
+  stage: test
+  image: python:3.12
+  services:
+    - postgres:16
+  variables:
+    POSTGRES_DB: SMSS
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: postgres
+    SECRET_KEY: ci-only-not-a-real-secret
+    DB_NAME: SMSS
+    DB_USER: postgres
+    DB_PASSWORD: postgres
+    DB_HOST: postgres
+    DB_PORT: "5432"
+    ENVIRONMENT: development
+    DEBUG: "False"
+  before_script:
+    - pip install -r school_pos/requirements-dev.txt
+  script:
+    - ruff check .
+    - cd school_pos
+    - python manage.py check
+    - python manage.py makemigrations --check --dry-run
+    - python manage.py test
+
+frontend:
+  stage: test
+  image: node:22
+  before_script:
+    - cd frontend
+    - npm ci
+  script:
+    - npm run build
+    - npm audit --audit-level=high || true

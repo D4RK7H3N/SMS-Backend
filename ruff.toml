@@ -1,0 +1,5 @@
+# Conservative lint gate: real errors only, not style opinions.
+exclude = ["**/migrations/*", "**/.venv/*", "**/node_modules/*"]
+
+[lint]
+select = ["E9", "F63", "F7", "F82"]
