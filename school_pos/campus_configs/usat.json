@@ -1,0 +1,24 @@
+{
+  "campuses": [
+    {
+      "code": "DEFAULT",
+      "name": "Main",
+      "address": "",
+      "levels": {
+        "COLLEGE": [true, true],
+        "TESDA": [true, true]
+      }
+    },
+    {
+      "code": "AMPARO",
+      "name": "Amparo",
+      "address": "",
+      "levels": {
+        "SHS": [true, true]
+      }
+    }
+  ],
+  "move": {
+    "SHS": "AMPARO"
+  }
+}
