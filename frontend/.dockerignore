@@ -1,0 +1,9 @@
+node_modules
+dist
+release
+.env
+.env.*
+!/.env.example
+e2e/.auth
+test-results
+playwright-report
